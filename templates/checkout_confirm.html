@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h2 class="mb-4">Confirm Your Order</h2>
+        <div class="card p-4">
+            <p class="lead">You are about to place an order.</p>
+            <p>Total Items: {{ cart_session|length }}</p>
+
+            <form action="{{ url_for('checkout') }}" method="POST">
+                <div class="d-grid gap-2 col-6 mx-auto">
+                    <button type="submit" class="btn btn-success btn-lg">Confirm & Pay</button>
+                    <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary">Back to Cart</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

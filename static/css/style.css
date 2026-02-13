@@ -1,0 +1,78 @@
+/* Texas Dine Custom Styles */
+
+body {
+    background-color: #fdf5e6; /* Old Lace */
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: #8B4513;
+    font-weight: 700;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-family: 'Rye', serif;
+}
+
+.hero-text {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.btn-texas {
+    background-color: #D2691E;
+    color: white;
+    border: 2px solid #8B4513;
+    padding: 10px 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.btn-texas:hover {
+    background-color: #8B4513;
+    color: #DAA520;
+    transform: scale(1.05);
+}
+
+/* Menu Items */
+.menu-card {
+    border: 1px solid #deb887;
+    background-color: white;
+}
+
+.menu-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.price-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #DAA520; /* GoldenRod */
+    color: #8B4513;
+    padding: 5px 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+    border-top: 5px solid #D2691E;
+}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="container text-center hero-section">
+    <h1 class="hero-title">Texas Dine</h1>
+    <p class="hero-text">Authentic flavors, straight from the heart of Texas.</p>
+    <a href="{{ url_for('menu') }}" class="btn btn-texas btn-lg mt-3">Order Now</a>
+</div>
+
+<!-- Features Section -->
+<div class="row my-5 text-center">
+    <div class="col-md-4">
+        <div class="p-4">
+            <i class="bi bi-clock-history fs-1 text-primary"></i>
+            <h3>Fresh Daily</h3>
+            <p>We source our ingredients locally every single morning.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4">
+            <h3>Secret Recipes</h3>
+            <p>Our family recipes have been passed down for generations.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4">
+            <h3>Fast Delivery</h3>
+            <p>Hot and fresh to your doorstep in under 30 minutes.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Items -->
+<div class="container my-5">
+    <h2 class="text-center mb-4">Featured Favorites</h2>
+    <div class="row">
+        {% for item in featured_items %}
+        <div class="col-md-4 mb-4">
+            <div class="card menu-card h-100 position-relative">
+                <span class="price-tag">${{ item.price }}</span>
+                {% if item.image_url %}
+                <img src="{{ item.image_url }}" class="card-img-top" alt="{{ item.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x200?text=Texas+Dine" class="card-img-top"
+                    alt="{{ item.name }}">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ item.name }}</h5>
+                    <p class="card-text text-muted">{{ item.description }}</p>
+                    <div class="mt-auto">
+                        <a href="{{ url_for('menu') }}" class="btn btn-outline-dark w-100">View Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
