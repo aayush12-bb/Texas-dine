@@ -10,10 +10,10 @@
 <!-- Category Filter -->
 <div class="d-flex justify-content-center mb-4 flex-wrap gap-2">
     <a href="{{ url_for('menu') }}"
-        class="btn btn-outline-dark {% if not request.args.get('category') %}active{% endif %}">All</a>
+        class="btn btn-outline-primary {% if not request.args.get('category') %}active{% endif %}">All</a>
     {% for cat in categories %}
     <a href="{{ url_for('menu', category=cat) }}"
-        class="btn btn-outline-dark {% if request.args.get('category') == cat %}active{% endif %}">{{ cat }}</a>
+        class="btn btn-outline-primary {% if request.args.get('category') == cat %}active{% endif %}">{{ cat }}</a>
     {% endfor %}
 </div>
 
@@ -34,12 +34,11 @@
                     <small class="text-muted">{{ item.category }}</small>
                 </div>
                 <p class="card-text flex-grow-1">{{ item.description }}</p>
-                <form action="#" method="POST" class="mt-3">
+                <form action="{{ url_for('menu') }}" method="POST" class="mt-3">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
                     <div class="input-group">
                         <input type="number" class="form-control" name="quantity" value="1" min="1" max="10">
-                        <!-- Note: Add to cart functionality to be implemented in backend -->
-                        <button type="button" class="btn btn-texas"
-                            onclick="alert('Added {{ item.name }} to cart! (Feature coming soon)')">Add to Cart</button>
+                        <button type="submit" class="btn btn-texas">Add to Cart</button>
                     </div>
                 </form>
             </div>

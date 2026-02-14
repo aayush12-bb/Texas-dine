@@ -1,5 +1,6 @@
 from flask import Flask, render_template, redirect, url_for, flash, request, session
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
+from flask_mail import Mail, Message
 from config import Config
 from models import db, User, MenuItem, Order, OrderItem
 import os
@@ -9,6 +10,7 @@ app.config.from_object(Config)
 
 # Initialize Extensions
 db.init_app(app)
+mail = Mail(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 
@@ -122,8 +124,31 @@ def checkout():
         
         db.session.commit()
         
+        # Send Confirmation Email
+        try:
+            msg = Message(f'Order Confirmation #{new_order.id}',
+                          recipients=[current_user.email])
+            msg.body = f"""Hello {current_user.username},
+
+Thank you for your order at Texas Dine!
+
+Order ID: {new_order.id}
+Total Amount: ${total_price:.2f}
+
+Items:
+"""
+            for item, quantity in order_items:
+                msg.body += f"- {item.name} x{quantity} (${item.price * quantity:.2f})\n"
+            
+            msg.body += "\nWe will notify you when your food is ready!\n\nBest,\nTexas Dine Team"
+            
+            mail.send(msg)
+            flash('Order placed successfully! Confirmation email sent.', 'success')
+        except Exception as e:
+            print(f"Error sending email: {e}")
+            flash('Order placed successfully! (Email notification failed)', 'warning')
+
         session['cart'] = {} # Clear cart
-        flash('Order placed successfully!', 'success')
         return redirect(url_for('dashboard'))
 
     # If GET, show confirmation (simplifying to just process on click for now, or could show review page)
@@ -253,4 +278,4 @@ with app.app_context():
         print("Database seeded!")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0')

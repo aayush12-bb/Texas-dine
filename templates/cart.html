@@ -29,7 +29,8 @@
                         </td>
                         <td>${{ item.price * item.quantity }}</td>
                         <td>
-                            <a href="#" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Remove</a>
+                            <a href="{{ url_for('remove_from_cart', item_id=item.id) }}"
+                                class="btn btn-sm btn-danger"><i class="bi bi-trash"></i> Remove</a>
                         </td>
                     </tr>
                     {% endfor %}
